@@ -59,9 +59,12 @@ class _JenisScreenState extends State<JenisScreen> {
       body: Consumer<MasterProvider>(
         builder: (_, p, __) {
           final query = _searchQuery.trim().toLowerCase();
+          // Hanya jenis aktif (jenis_is_active = 1), konsisten dengan monitoring penjadwalan.
+          final activeJenis =
+              p.jenisMaster.where((j) => j.jenisIsActive).toList();
           final filtered = query.isEmpty
-              ? p.jenisMaster
-              : p.jenisMaster.where((j) {
+              ? activeJenis
+              : activeJenis.where((j) {
                   final nama = j.jenisNama.toLowerCase();
                   final kategori = j.jenisKategori.toLowerCase();
                   return nama.contains(query) || kategori.contains(query);
