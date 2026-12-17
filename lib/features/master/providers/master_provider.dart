@@ -169,6 +169,7 @@ class MasterProvider extends ChangeNotifier {
           invTglBeli: current.invTglBeli,
           invKondisi: current.invKondisi,
           invIsActive: !current.invIsActive,
+          jenisIsActive: current.jenisIsActive,
           invNotes: current.invNotes,
         );
         notifyListeners();

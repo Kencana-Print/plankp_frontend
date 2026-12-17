@@ -913,7 +913,7 @@ class _InventarisCard extends StatelessWidget {
     final merk = merkRaw.isEmpty ? '-' : merkRaw;
     final pic = picRaw.isEmpty ? '-' : picRaw;
 
-    final isInactive = !item.invIsActive;
+    final isInactive = !item.aktif;
 
     Widget cardContent = Material(
       color: Colors.transparent,
@@ -986,9 +986,9 @@ class _InventarisCard extends StatelessWidget {
                               color: AppColors.danger.withValues(alpha: 0.08),
                               borderRadius: BorderRadius.circular(4),
                             ),
-                            child: const Text(
-                              'nonaktif',
-                              style: TextStyle(
+                            child: Text(
+                              item.invIsActive ? 'jenis nonaktif' : 'nonaktif',
+                              style: const TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.danger,

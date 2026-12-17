@@ -11,6 +11,7 @@ class InventarisModel {
   final String? invTglBeli;
   final String invKondisi;
   final bool invIsActive;
+  final bool jenisIsActive;
   final String? invNotes;
 
   InventarisModel({
@@ -26,6 +27,7 @@ class InventarisModel {
     this.invTglBeli,
     required this.invKondisi,
     required this.invIsActive,
+    this.jenisIsActive = true,
     this.invNotes,
   });
 
@@ -42,9 +44,13 @@ class InventarisModel {
         invTglBeli: j['inv_tgl_beli'],
         invKondisi: j['inv_kondisi'] ?? 'Baik',
         invIsActive: j['inv_is_active'] == true || j['inv_is_active'] == 1,
+        jenisIsActive: j['jenis']?['jenis_is_active'] == null ||
+            j['jenis']['jenis_is_active'] == 1 ||
+            j['jenis']['jenis_is_active'] == true,
         invNotes: j['inv_notes'],
       );
 
-  bool get aktif => invIsActive;
+  /// Aktif efektif: unit aktif DAN jenisnya aktif. `invIsActive` tetap nilai mentah dari DB.
+  bool get aktif => invIsActive && jenisIsActive;
   String? get invLokasi => invPabrikKode;
 }
